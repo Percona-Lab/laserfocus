@@ -33,6 +33,20 @@ class NextControllerTest < ActionDispatch::IntegrationTest
     assert_select "#kb-next-PGR-1 .kb-step-card[data-step='current']", text: /Story/
   end
 
+  test "dresses the layout for winter only between Dec 15th and Jan 5th" do
+    travel_to Time.zone.local(2026, 12, 24, 12) do
+      get "/next"
+      assert_select "html[data-season='winter']"
+      assert_select ".kb-snow .kb-flake", count: 14
+    end
+
+    travel_to Time.zone.local(2027, 1, 6, 12) do
+      get "/next"
+      assert_select "html[data-season]", count: 0
+      assert_select ".kb-snow", count: 0
+    end
+  end
+
   test "shares the view tabs with the board" do
     get "/next"
     assert_select ".kb-view-tabs a", text: "Board"

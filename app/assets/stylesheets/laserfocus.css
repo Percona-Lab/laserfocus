@@ -1225,3 +1225,65 @@ a.rm-tl-row:hover { background: var(--kb-input-hover); }
 .lq-finding-hint { display: none; margin-top: 2px; font: 600 10px var(--kb-ui); color: var(--kb-text-faint); }
 .kb-roadmap-finding:hover .lq-finding-hint { display: block; }
 .lq-snoozed-count { color: var(--kb-text-faint); font-weight: 600; }
+
+/* ---------- winter theme (Dec 15 – Jan 5, see SeasonHelper) ---------- */
+/* A Santa hat on the logo, string lights under the header, and light snow. */
+[data-season="winter"] .kb-brand { position: relative; }
+[data-season="winter"] .kb-brand::before {
+  content: ""; position: absolute; left: 1px; top: -9px;
+  width: 22px; height: 15px; pointer-events: none;
+  background: linear-gradient(to top, #fff 0 4px, #d62f2f 4px);
+  clip-path: polygon(0 100%, 100% 100%, 100% 73%, 90% 73%, 62% 8%, 30% 30%, 10% 73%, 0 73%);
+  transform: rotate(-14deg);
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .15));
+}
+[data-season="winter"] .kb-brand::after {
+  content: ""; position: absolute; left: 14px; top: -11px;
+  width: 6px; height: 6px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); pointer-events: none;
+}
+
+[data-season="winter"] .kb-header { position: relative; }
+[data-season="winter"] .kb-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -4px; height: 7px;
+  pointer-events: none; z-index: 5;
+  background:
+    radial-gradient(circle at 9px 3.5px, #e5484d 0 2.6px, transparent 3px) 0 0 / 72px 7px repeat-x,
+    radial-gradient(circle at 27px 3.5px, #f5b83d 0 2.6px, transparent 3px) 0 0 / 72px 7px repeat-x,
+    radial-gradient(circle at 45px 3.5px, #30a46c 0 2.6px, transparent 3px) 0 0 / 72px 7px repeat-x,
+    radial-gradient(circle at 63px 3.5px, #3e8ef7 0 2.6px, transparent 3px) 0 0 / 72px 7px repeat-x;
+  animation: kb-twinkle 2.4s ease-in-out infinite alternate;
+}
+@keyframes kb-twinkle { from { opacity: .65; } to { opacity: 1; } }
+
+.kb-snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 900; }
+.kb-flake {
+  position: absolute; top: -24px; color: #6f90c2; opacity: .8;
+  text-shadow: 0 0 1px rgba(255, 255, 255, .9);
+  font-size: 12px; line-height: 1; user-select: none;
+  animation: kb-snowfall linear infinite;
+}
+[data-theme="dark"] .kb-flake { color: #e4ecf7; opacity: .35; text-shadow: none; }
+.kb-flake:nth-child(1)  { left: 3%;  animation-duration: 19s; animation-delay: -2s;  font-size: 10px; }
+.kb-flake:nth-child(2)  { left: 10%; animation-duration: 24s; animation-delay: -11s; }
+.kb-flake:nth-child(3)  { left: 18%; animation-duration: 21s; animation-delay: -6s;  font-size: 15px; }
+.kb-flake:nth-child(4)  { left: 26%; animation-duration: 27s; animation-delay: -17s; font-size: 9px; }
+.kb-flake:nth-child(5)  { left: 33%; animation-duration: 18s; animation-delay: -4s; }
+.kb-flake:nth-child(6)  { left: 41%; animation-duration: 25s; animation-delay: -13s; font-size: 14px; }
+.kb-flake:nth-child(7)  { left: 49%; animation-duration: 22s; animation-delay: -8s;  font-size: 10px; }
+.kb-flake:nth-child(8)  { left: 57%; animation-duration: 28s; animation-delay: -20s; }
+.kb-flake:nth-child(9)  { left: 64%; animation-duration: 20s; animation-delay: -1s;  font-size: 16px; }
+.kb-flake:nth-child(10) { left: 72%; animation-duration: 26s; animation-delay: -15s; font-size: 9px; }
+.kb-flake:nth-child(11) { left: 79%; animation-duration: 19s; animation-delay: -9s; }
+.kb-flake:nth-child(12) { left: 86%; animation-duration: 23s; animation-delay: -5s;  font-size: 13px; }
+.kb-flake:nth-child(13) { left: 92%; animation-duration: 29s; animation-delay: -22s; font-size: 10px; }
+.kb-flake:nth-child(14) { left: 97%; animation-duration: 21s; animation-delay: -12s; }
+@keyframes kb-snowfall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(18px, 55vh, 0) rotate(180deg); }
+  to   { transform: translate3d(-6px, 110vh, 0) rotate(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kb-snow { display: none; }
+  [data-season="winter"] .kb-header::after { animation: none; }
+}

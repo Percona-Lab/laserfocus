@@ -1,5 +1,5 @@
 doctype html
-html
+html data-season=(winter_season? ? "winter" : nil)
   head
     title= content_for(:title) || "LaserFocus"
     meta name="viewport" content="width=device-width,initial-scale=1"
@@ -38,3 +38,5 @@ html
 
   body data-controller="shame"
     = yield
+    - if winter_season?
+      = render "shared/winter"
